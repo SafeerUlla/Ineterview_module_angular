@@ -1,0 +1,120 @@
+<div class="form-container">
+  <h2>Applicant Registration Form</h2>
+
+  <div class="form-row">
+    <div class="cdb-card">
+      <label for="appNo">Application No</label>
+      <input type="text" id="appNo" [(ngModel)]="applicant.appNo" placeholder="Enter Application No">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appDate">Application Date</label>
+      <input type="date" id="appDate" [(ngModel)]="applicant.appDate">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appName">Name</label>
+      <input type="text" id="appName" [(ngModel)]="applicant.appName" placeholder="Enter Name">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appPosition">Position Applied</label>
+      <input type="text" id="appPosition" [(ngModel)]="applicant.appPosition" placeholder="Enter Position">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appDob">Date of Birth</label>
+      <input type="date" id="appDob" [(ngModel)]="applicant.appDob" (change)="calculateAge()">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appAge">Age</label>
+      <input type="text" id="appAge" [(ngModel)]="applicant.appAge" readonly>
+    </div>
+
+    <div class="cdb-card">
+      <label for="appGender">Gender</label>
+      <select id="appGender" [(ngModel)]="applicant.appGender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="cdb-card">
+      <label for="appMobile">Mobile</label>
+      <input type="tel" id="appMobile" [(ngModel)]="applicant.appMobile" placeholder="Enter 10-digit Mobile">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appEmail">Email</label>
+      <input type="email" id="appEmail" [(ngModel)]="applicant.appEmail" placeholder="Enter Email">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appReason">Reason for Applying</label>
+      <textarea id="appReason" [(ngModel)]="applicant.appReason" placeholder="Enter Reason"></textarea>
+    </div>
+
+    <div class="cdb-card">
+      <label for="appNoYears">Years of Experience</label>
+      <input type="number" id="appNoYears" [(ngModel)]="applicant.appNoYears" placeholder="Enter Experience">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appCurrentEmployer">Current Employer</label>
+      <input type="text" id="appCurrentEmployer" [(ngModel)]="applicant.appCurrentEmployer" (change)="checkCurrentEmployer()" placeholder="Enter Current Employer">
+    </div>
+
+    <div class="cdb-card">
+      <label for="appNp">Notice Period</label>
+      <input type="text" id="appNp" [(ngModel)]="applicant.appNp" placeholder="Enter Notice Period">
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button type="button" (click)="saveApplicant()">Save</button>
+    <button type="button" (click)="resetForm()">Reset</button>
+  </div>
+
+  <h3>Applicants List</h3>
+  <table class="applicant-table">
+    <thead>
+      <tr>
+        <th>App No</th>
+        <th>Name</th>
+        <th>Position</th>
+        <th>DOB</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Mobile</th>
+        <th>Email</th>
+        <th>Experience</th>
+        <th>Employer</th>
+        <th>Notice Period</th>
+        <th>Reason</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of applicantsList">
+        <td>{{a.appNo}}</td>
+        <td>{{a.appName}}</td>
+        <td>{{a.appPosition}}</td>
+        <td>{{a.appDob}}</td>
+        <td>{{a.appAge}}</td>
+        <td>{{a.appGender}}</td>
+        <td>{{a.appMobile}}</td>
+        <td>{{a.appEmail}}</td>
+        <td>{{a.appNoYears}}</td>
+        <td>{{a.appCurrentEmployer}}</td>
+        <td>{{a.appNp}}</td>
+        <td>{{a.appReason}}</td>
+        <td>
+          <button class="delete-btn" (click)="deleteApplicant(a.appid)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

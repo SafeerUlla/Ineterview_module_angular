@@ -1,0 +1,121 @@
+.form-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+}
+
+h2, h3 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.cdb-card {
+  flex: 1 1 calc(33.33% - 16px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: 0.2s all;
+}
+
+.cdb-card label {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.cdb-card input,
+.cdb-card select,
+.cdb-card textarea {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 3px;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  transition: 0.2s all;
+}
+
+.cdb-card input:focus,
+.cdb-card select:focus,
+.cdb-card textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0,123,255,0.3);
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s all;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.applicant-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.applicant-table th,
+.applicant-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.applicant-table th {
+  background-color: #007bff;
+  color: white;
+}
+
+.delete-btn {
+  padding: 4px 8px;
+  border: none;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #a71d2a;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .cdb-card {
+    flex: 1 1 calc(50% - 16px);
+  }
+}
+
+@media (max-width: 576px) {
+  .cdb-card {
+    flex: 1 1 100%;
+  }
+}
